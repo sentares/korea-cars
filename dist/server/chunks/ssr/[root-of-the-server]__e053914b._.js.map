@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
-    {"offset": {"line": 15, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/a.arzybekov/Desktop/PROJECTS/corea-cars/app/page.tsx"],"sourcesContent":["// app/page.tsx\nimport { Button, Card, Input } from './components/ui'\n\nexport default function Home() {\n\treturn (\n\t\t<main className='mx-auto max-w-4xl p-6 space-y-6'>\n\t\t\t<header className='flex items-center justify-between'>\n\t\t\t\t<h1 className='text-2xl font-semibold'>ShipNGo</h1>\n\t\t\t\t<Button>Войти</Button>\n\t\t\t</header>\n\n\t\t\t<Card>\n\t\t\t\t<div className='p-6 space-y-4'>\n\t\t\t\t\t<h2 className='text-lg font-medium'>Проверка пробега</h2>\n\t\t\t\t\t<div className='flex gap-3'>\n\t\t\t\t\t\t<Input placeholder='Введите VIN…' />\n\t\t\t\t\t\t<Button>Проверить</Button>\n\t\t\t\t\t</div>\n\t\t\t\t\t<p className='text-muted-foreground text-sm'>\n\t\t\t\t\t\tПодписка даёт доступ к расширенной истории и отчётам.\n\t\t\t\t\t</p>\n\t\t\t\t</div>\n\t\t\t</Card>\n\t\t</main>\n\t)\n}\n"],"names":[],"mappings":"AAAA,eAAe;;;;;;;;;;;;;AAGA,SAAS;IACvB,qBACC,sRAAC;QAAK,WAAU;;0BACf,sRAAC;gBAAO,WAAU;;kCACjB,sRAAC;wBAAG,WAAU;kCAAyB;;;;;;kCACvC,sRAAC;kCAAO;;;;;;;;;;;;0BAGT,sRAAC;0BACA,cAAA,sRAAC;oBAAI,WAAU;;sCACd,sRAAC;4BAAG,WAAU;sCAAsB;;;;;;sCACpC,sRAAC;4BAAI,WAAU;;8CACd,sRAAC;oCAAM,aAAY;;;;;;8CACnB,sRAAC;8CAAO;;;;;;;;;;;;sCAET,sRAAC;4BAAE,WAAU;sCAAgC;;;;;;;;;;;;;;;;;;;;;;;AAOlD","debugId":null}}]
-}
