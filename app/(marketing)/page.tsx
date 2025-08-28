@@ -17,8 +17,8 @@ export default function LandingPage() {
 				</div>
 			</section>
 
-			<AboutSection />
 			<MileageSection />
+			<AboutSection />
 			<PricingSection />
 		</main>
 	)

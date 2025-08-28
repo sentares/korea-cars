@@ -6,8 +6,8 @@ import { useMemo } from 'react'
 import { ThemeToggle } from './theme-toggle'
 
 const links = [
-	{ href: '/#about', label: 'О нас' },
 	{ href: '/#mileage', label: 'Проверка пробега' },
+	{ href: '/#about', label: 'О нас' },
 	{ href: '/#pricing', label: 'Подписка' },
 ]
 

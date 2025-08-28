@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Тёмная тема по классу .dark на <html> */
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
@@ -21,11 +20,172 @@
 	}
 }
 
+@layer utilities {
+	.bg-map {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
+
+		/* общая прозрачность (можно менять классом или стилем) */
+		opacity: var(--map-opacity, 0.6);
+
+		mask-image: radial-gradient(
+			1200px 600px at 50% 20%,
+			#000 65%,
+			transparent 118%
+		);
+		-webkit-mask-image: radial-gradient(
+			1200px 600px at 50% 20%,
+			#000 65%,
+			transparent 118%
+		);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.bg-map {
+			animation: map-breathe 18s ease-in-out infinite;
+		}
+		@keyframes map-breathe {
+			0%,
+			100% {
+				transform: scale(1);
+			}
+			50% {
+				transform: scale(1.08);
+			}
+		}
+	}
+}
+
+.bg-map {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+
+	background-image: var(--map-url);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+
+	opacity: var(--map-opacity, 0.6);
+
+	mask-image: radial-gradient(
+		1200px 600px at 50% 20%,
+		#000 65%,
+		transparent 118%
+	);
+	-webkit-mask-image: radial-gradient(
+		1200px 600px at 50% 20%,
+		#000 65%,
+		transparent 118%
+	);
+}
+
+/* нижний слой — слегка замылен, чтобы контраст с «окном» был заметен */
+.bg-map--blur {
+	filter: blur(2px) saturate(0.95) contrast(0.98);
+}
+
+/* верхний слой — чёткий, но виден только через маску вокруг курсора */
+.bg-map--sharp {
+	mask-image: radial-gradient(
+		420px circle at var(--cursor-x) var(--cursor-y),
+		#000 0%,
+		#000 40%,
+		transparent 70%
+	);
+	-webkit-mask-image: radial-gradient(
+		420px circle at var(--cursor-x) var(--cursor-y),
+		#000 0%,
+		#000 40%,
+		transparent 70%
+	);
+
+	/* для плавности при быстрых движениях */
+	transition: -webkit-mask-position 0.05s linear, mask-position 0.05s linear;
+	will-change: -webkit-mask-image, mask-image;
+}
+
+/* лёгкое «дыхание» карты  */
+@media (prefers-reduced-motion: no-preference) {
+	.bg-map {
+		animation: map-breathe 18s ease-in-out infinite;
+	}
+	@keyframes map-breathe {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.02);
+		}
+	}
+}
+
+.cursor-glow {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 9999;
+	background: radial-gradient(
+		400px circle at var(--cursor-x) var(--cursor-y),
+		oklch(0.72 0.17 150 / 0.18) 0%,
+		oklch(0.72 0.17 150 / 0.12) 25%,
+		oklch(0.72 0.17 150 / 0.06) 50%,
+		transparent 100%
+	);
+	transition: opacity 0.3s ease-out;
+
+	animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 0.2;
+	}
+}
+
 .section {
 	scroll-margin-top: 80px;
 }
 
-/* Маппинг токенов в tailwind-утилиты v4 */
+:root {
+	--map-url: url('public/assets/map/Theme=Silver.svg');
+	--overlay-url: url('public/assets/map/Vector.svg');
+
+	--selection-bg: oklch(0.72 0.17 150 / 0.35);
+	--selection-color: rgb(26, 16, 16);
+}
+
+.dark {
+	--map-url: url('public/assets/map/Theme=Dark.svg');
+	--overlay-url: url('public/assets/map/Vector.svg');
+
+	--selection-bg: oklch(0.85 0.12 150 / 0.25);
+	--selection-color: oklch(0.96 0.01 250);
+}
+
+::selection {
+	background: var(--selection-bg);
+	color: var(--selection-color);
+}
+
+::-moz-selection {
+	background: var(--selection-bg);
+	color: var(--selection-color);
+}
+
 @theme inline {
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
@@ -56,7 +216,6 @@
 	--color-popover: var(--popover);
 	--color-popover-foreground: var(--popover-foreground);
 
-	/* опционально: сайдбар/чарты */
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-primary: var(--sidebar-primary);
@@ -72,7 +231,6 @@
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
 
-	/* радиусы */
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -81,11 +239,15 @@
 
 /* ───────── Светлая тема ───────── */
 :root {
+	--cursor-x: 50vw;
+	--cursor-y: 50vh;
+
+	--map-color: oklch(0.18 0.01 250 / 0.55);
+
 	--radius: 10px;
 
-	/* Нейтрали (современно и мягко) */
-	--background: oklch(0.99 0.004 250); /* почти белый */
-	--foreground: oklch(0.18 0.01 250); /* почти чёрный с холодн. оттенком */
+	--background: oklch(0.99 0.004 250);
+	--foreground: oklch(0.18 0.01 250);
 
 	--card: oklch(0.995 0 0);
 	--card-foreground: var(--foreground);
@@ -93,9 +255,8 @@
 	--popover: oklch(1 0 0);
 	--popover-foreground: var(--foreground);
 
-	/* ЯРКО-ЗЕЛЁНЫЙ SHIPNGO */
-	--primary: oklch(0.71 0.17 150); /* ≈ #28E35C, чуть гармоничнее в UI */
-	--primary-foreground: oklch(0.99 0 0); /* белый */
+	--primary: oklch(0.71 0.17 150);
+	--primary-foreground: oklch(0.99 0 0);
 
 	--secondary: oklch(0.96 0.01 250);
 	--secondary-foreground: var(--foreground);
@@ -106,13 +267,11 @@
 	--accent: oklch(0.97 0.01 250);
 	--accent-foreground: var(--foreground);
 
-	/* Ошибка, бордеры, поля и ring */
-	--destructive: oklch(0.58 0.23 25); /* тёплый красный */
+	--destructive: oklch(0.58 0.23 25);
 	--border: oklch(0.9 0.01 250);
 	--input: oklch(0.92 0.01 250);
-	--ring: oklch(0.72 0.11 150); /* зелёное кольцо в фокусе */
+	--ring: oklch(0.72 0.11 150);
 
-	/* Графики/сайдбар (опц.) */
 	--chart-1: oklch(0.68 0.18 200);
 	--chart-2: oklch(0.62 0.18 100);
 	--chart-3: oklch(0.58 0.2 40);
@@ -131,6 +290,8 @@
 
 /* ───────── Тёмная тема ───────── */
 .dark {
+	--map-color: oklch(0.96 0.01 250 / 0.5);
+
 	--background: oklch(0.16 0.01 250);
 	--foreground: oklch(0.96 0.01 250);
 

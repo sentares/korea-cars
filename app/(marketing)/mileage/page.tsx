@@ -1,1 +1,9 @@
-export default function Mileage() {}
+import { MileageSection } from '@/components/sections/mileage-section'
+
+export default function Mileage() {
+	return (
+		<main>
+			<MileageSection />
+		</main>
+	)
+}
